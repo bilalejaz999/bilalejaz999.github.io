@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilal Ejaz portfolio</title>
+<meta name="claude:search" content="A one-page portfolio website for an Unreal Engine developer and environment artist. Visitors send a project brief through a contact form, browse selected game environment and C++ gameplay projects, work history, skills and contact links. It opens on a full-width in-engine render of a neon city racecourse with a portrait, followed by a swipeable gallery of procedurally generated cities, in a dark sci-fi palette.">
+<meta name="description" content="Bilal Ejaz, Unreal Engine 5 developer, environment artist and gameplay programmer in Islamabad. Procedural worlds, photoreal environments and C++ gameplay systems.">
+<meta property="og:title" content="Bilal Ejaz, Unreal Engine 5 developer">
+<meta property="og:description" content="Procedural worlds, photoreal UE5 environments and C++ gameplay systems. Available for freelance work.">
+<meta property="og:image" content="img/cinder.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/me.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a game studio's showcase page, confident and atmospheric
+   IDEA a game launcher: full-bleed in-engine key art with HUD overlays
+   PICTURE the Cinder Park render full-bleed, then a seven-city gallery
+   COLOUR deep plum-black space, atmosphere cyan, sunrise peach accent, pale star ink
+   TYPE Chakra Petch display + IBM Plex Sans text
+   LAYOUT laptop: name and links in the dark sky top left, planet fills the right; phone: name, planet band, links */
+:root{color-scheme:dark;--bg:#120c1a;--bg2:#1a1225;--panel:#1f1630;--line:#3a2d4f;--ink:#f1ecf7;--mute:#b9aecb;--cyan:#5ad1e6;--peach:#ffb38a;--deep:#2c1f44}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cyan)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+h1,h2,h3{font-family:"Chakra Petch","IBM Plex Sans",sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
+h3{font-size:21px}
+.band{padding-block:clamp(40px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(5vw,16px)}
+nav .brand{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none;margin-right:auto}
+nav a.l{color:var(--mute);text-decoration:none;font-size:15px;padding:8px 0}
+nav a.l:hover{color:var(--ink)}
+.hero{position:relative;min-height:min(80svh,640px);display:grid;align-items:end;overflow:hidden;background:#07050b}
+.shot{position:absolute;inset:0;margin:0}
+.shot img{position:absolute;top:0;right:0;width:min(100%,1500px);height:auto;max-height:100%;object-fit:cover;object-position:70% 70%;display:block;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,5,11,.96) 0%,rgba(7,5,11,.85) 32%,rgba(7,5,11,.15) 66%,rgba(7,5,11,0) 100%),linear-gradient(0deg,#07050b 0%,#07050b 22%,rgba(7,5,11,0) 50%)}
+.hud{position:absolute;right:max(5vw,16px);bottom:26px;z-index:2;display:flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid rgba(241,236,247,.25);border-radius:6px;background:rgba(10,7,16,.55);backdrop-filter:blur(6px);font-size:13.5px;color:var(--ink)}
+.hud i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.intro{position:relative;z-index:1;max-width:580px;padding:clamp(48px,7vw,96px) 0 clamp(40px,6vw,80px)}
+.who{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.av{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid var(--cyan);box-shadow:0 0 0 6px rgba(90,209,230,.15);flex:none}
+.avail{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);padding:5px 12px;border-radius:99px;background:rgba(90,209,230,.14);border:1px solid rgba(90,209,230,.4)}
+.avail i{width:8px;height:8px;border-radius:50%;background:#5be08a}
+.intro h1{font-size:clamp(46px,7vw,84px);font-weight:700}
+.role{font-family:"Chakra Petch",sans-serif;font-size:clamp(19px,2.2vw,24px);color:var(--peach);margin:14px 0 18px;font-weight:600}
+.intro p{color:#d6cde3;font-size:17px;max-width:52ch;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:rgba(31,22,48,.85)}
+.btn:hover{border-color:var(--cyan)}
+.btn.p{background:var(--cyan);color:#0d0a14;border-color:var(--cyan)}
+.btn.p:hover{background:#7fe0f0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px}
+.strip{padding-bottom:30px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.facts b{display:block;font-family:"Chakra Petch",sans-serif;font-size:32px;line-height:1;color:var(--ink)}
+.facts span{font-size:14px;color:#c9bfd8}
+.feat{background:#0b0811;border-bottom:1px solid var(--line)}
+.fhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+.fhead p{margin:6px 0 0;color:var(--mute);max-width:60ch}
+.nav2{display:flex;gap:10px}
+.nav2 button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer}
+.nav2 button:hover{border-color:var(--cyan)}
+.rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;border-radius:12px}
+.rail::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;margin:0;border-radius:12px;overflow:hidden;aspect-ratio:1161/482;background:#000}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 26px 22px;background:linear-gradient(0deg,rgba(8,6,12,.92),rgba(8,6,12,0));display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px}
+.slide h3{font-size:clamp(22px,3vw,32px)}
+.slide .meta .tag{background:rgba(241,236,247,.14);color:var(--ink);backdrop-filter:blur(4px)}
+.count{position:absolute;top:16px;right:16px;font-size:13.5px;padding:4px 11px;border-radius:99px;background:rgba(8,6,12,.6);border:1px solid rgba(241,236,247,.25)}
+.thumbs{display:flex;gap:10px;margin-top:14px;overflow-x:auto;padding-bottom:4px}
+.thumbs button{flex:0 0 auto;width:112px;height:50px;padding:0;border-radius:6px;overflow:hidden;border:2px solid transparent;background:none;cursor:pointer;opacity:.6}
+.thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button[aria-current=true]{border-color:var(--cyan);opacity:1}
+.thumbs button:hover{opacity:1}
+.lead{color:var(--mute);max-width:64ch;margin:0 0 34px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card .art{aspect-ratio:16/9;background:var(--deep);display:block;position:relative;overflow:hidden}
+.card .art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.card:hover .art img{transform:scale(1.04)}
+.card .art .ov{position:absolute;left:10px;bottom:10px;font-size:12.5px;padding:3px 9px;border-radius:5px;background:rgba(8,6,12,.7);color:var(--ink)}
+.card .art svg{width:100%;height:100%;display:block}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:13px;padding:2px 9px;border-radius:99px;background:var(--deep);color:var(--mute);white-space:nowrap}
+.tag.e{color:var(--cyan)}
+.card p{margin:0;color:var(--mute);font-size:15.5px}
+.card a.more{margin-top:auto;padding-top:6px;font-weight:600;text-decoration:none}
+.card a.more:hover{text-decoration:underline}
+.wip{font-size:14px;color:var(--mute);margin-top:auto;padding-top:6px}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,5vw,72px)}
+.job{position:relative;padding:0 0 30px 30px;border-left:2px solid var(--line)}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--bg2);border:3px solid var(--cyan)}
+.job .when{color:var(--peach);font-weight:600;font-size:15px;white-space:nowrap}
+.job .where{color:var(--mute);font-size:15px;margin:2px 0 10px}
+.job ul{margin:0;padding-left:18px;color:var(--ink)}
+.job li{margin-bottom:6px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.sk{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.sk h3{font-size:18px;color:var(--cyan);margin-bottom:10px}
+.sk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sk li{font-size:14.5px;padding:4px 10px;border-radius:6px;background:var(--deep)}
+.edu{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;padding:20px 22px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.edu b{font-family:"Chakra Petch",sans-serif;font-size:21px}
+.edu span{color:var(--mute)}
+footer{background:linear-gradient(180deg,var(--bg) 0%,#24163a 100%);text-align:left}
+footer h2{font-size:clamp(34px,5vw,56px)}
+footer p{color:var(--mute);max-width:60ch;font-size:17px}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:28px 0 36px}
+.contact>a,.contact>div{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.contact a:hover{border-color:var(--cyan)}
+.contact small{display:block;color:var(--mute);font-size:13.5px}
+.contact strong{overflow-wrap:anywhere;font-weight:600}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px;margin:0 0 36px;padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.form h3{grid-column:1/-1;font-size:22px}
+.form label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.form .full{grid-column:1/-1}
+.form input,.form textarea,.form select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:11px 12px;min-height:46px}
+.form textarea{min-height:130px;resize:vertical}
+.form input:focus,.form textarea:focus,.form select:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.form .hp{display:none}
+.form .row{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.form button{min-height:46px;padding:0 22px;border:0;border-radius:6px;background:var(--cyan);color:#0d0a14;font:inherit;font-weight:600;cursor:pointer}
+.form button:disabled{opacity:.6;cursor:wait}
+#fmsg{font-size:15px;color:var(--mute)}
+@media(max-width:600px){.form{grid-template-columns:minmax(0,1fr);padding:16px}}
+.copy{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
+.cbtn{margin-top:8px;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--deep);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+@media(max-width:760px){
+.hero{min-height:0;display:flex;flex-direction:column;padding-bottom:0}
+.shot{position:relative;order:2;height:240px;margin:0 calc(-1*max(5vw,16px))}
+.shot img{position:static;width:100%;height:100%;max-height:none;-webkit-mask-image:none;mask-image:none}
+.shot::after{background:linear-gradient(0deg,rgba(10,7,16,.6),rgba(10,7,16,0) 50%),linear-gradient(180deg,#07050b 0%,rgba(7,5,11,0) 30%)}
+.hud{bottom:14px;font-size:12.5px}
+.intro{padding:34px 0 22px}
+.av{width:72px;height:72px}
+.two{grid-template-columns:minmax(0,1fr)}
+nav .wrap{gap:4px 14px}
+nav .brand{font-size:17px}
+nav a.l{font-size:14px}
+.slide{aspect-ratio:16/11}
+.slide figcaption{padding:40px 16px 14px}
+.nav2{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card .art img{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="brand" href="#top">Bilal Ejaz</a>
+<a class="l" href="#racecourse">Showcase</a>
+<a class="l" href="#work">Work</a>
+<a class="l" href="#experience">Experience</a>
+<a class="l" href="#skills">Skills</a>
+<a class="l" href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero band" id="top">
+<figure class="shot"><img src="img/cinder.jpg" alt="Neon cyberpunk city racecourse at night, built in Unreal Engine 5"></figure>
+<div class="hud"><i></i>Cinder Park · procedural racecourse · UE5</div>
+<div class="wrap" style="width:100%">
+<div class="intro">
+<div class="who"><img class="av" src="img/me.jpg" alt="Portrait of Bilal Ejaz"><span class="avail"><i></i>Available for freelance work</span></div>
+<h1>Bilal Ejaz</h1>
+<div class="role">Unreal Engine 5 developer · environment artist · gameplay programmer</div>
+<p>I build game environments, procedural systems and playable prototypes in UE4 and UE5, from an 11-month metaverse world to procedural planets and open-world landscapes. Blueprints and C++, with strong Nanite, Lumen and lighting skills, and a physics background from NUST.</p>
+<div class="btns">
+<a class="btn p" href="#work">See my work</a>
+<a class="btn" href="#contact">Contact me</a>
+<a class="btn" href="https://www.artstation.com/bilal_ejaz_777" target="_blank" rel="noopener">ArtStation</a>
+<a class="btn" href="https://www.linkedin.com/in/bilal-ejaz-151655200/" target="_blank" rel="noopener">LinkedIn</a>
+</div>
+</div>
+</div>
+</header>
+
+<section class="band feat" id="racecourse"><div class="wrap">
+<div class="facts strip">
+<div><b>5+ years</b><span>in Unreal Engine</span></div>
+<div><b>UE 5.8</b><span>C++ from source</span></div>
+<div><b>11 months</b><span>metaverse world build</span></div>
+</div>
+<div class="fhead"><div><h2>One system, seven cities</h2><p>My procedural racecourse: a Blueprint system that regenerates the buildings, HDRI sky and clouds from a single input. Every city below came out of the same tool.</p></div>
+<div class="nav2"><button type="button" id="prev" aria-label="Previous city">←</button><button type="button" id="next" aria-label="Next city">→</button></div></div>
+<div class="rail" id="rail" tabindex="0" aria-label="Procedural racecourse renders"></div>
+<div class="thumbs" id="thumbs"></div>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+<h2>Selected work</h2>
+<p class="lead">Environments, procedural systems and C++ gameplay, from client production to my own engine experiments. Links open the full piece on ArtStation.</p>
+<div class="grid" id="cards"></div>
+</div></section>
+
+<section class="band alt" id="experience"><div class="wrap two">
+<div>
+<h2>Experience</h2>
+<p class="lead" style="margin-bottom:0">Freelancing for international clients since 2020, alongside three years with a studio in Islamabad. Recent work moves deeper into engine-level C++: the Gameplay Ability System, replication and custom gravity.</p>
+</div>
+<div>
+<div class="job">
+<div class="when">Sep 2020 – present</div>
+<h3>Freelance Unreal Engine developer</h3>
+<div class="where">Self-employed, remote</div>
+<ul>
+<li>Built a large-scale 4K metaverse world in Unreal Engine over an 11-month production cycle for an international client.</li>
+<li>Delivered a multi-milestone 3D game project in UE5 (2023–2025), covering gameplay systems, level design and environments.</li>
+<li>Created photorealistic UE5 environments with Nanite, Lumen and Quixel Megascans, optimized with LODs, culling and level streaming.</li>
+<li>Built Blueprint-driven procedural systems: planet generation, building placement and dynamic sky and atmosphere.</li>
+<li>Delivered environments for client games, including <i>Cemetery Invaders</i> (Creativity 360 Studio), a top-down alien shooter and canyon and cave maps.</li>
+<li>Upgraded the GASShooter and GASDocumentation Gameplay Ability System projects to UE 5.8 from a source build, fixing deprecated engine APIs across both codebases.</li>
+<li>Built a Blueprint Interface combat and damage system with AnimNotifyState hit detection and server-authoritative replication (RepNotify health, Multicast effects).</li>
+</ul>
+</div>
+<div class="job">
+<div class="when">Sep 2020 – Oct 2023</div>
+<h3>Game developer</h3>
+<div class="where">7th World Studio, Islamabad · hybrid, part-time</div>
+<ul>
+<li>Developed game environments and gameplay in Unreal Engine 4 and 5 using C++ and Blueprints.</li>
+<li>Handled 3D modeling, environment art and level design for studio titles.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+<h2>Skills</h2>
+<p class="lead">The toolkit behind the work, from rendering and optimization to multiplayer systems.</p>
+<div class="skills" id="skl"></div>
+<div class="edu"><b>BS Physics</b><span>National University of Sciences and Technology (NUST), Islamabad</span><span>In progress, semester 6</span></div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+<h2>Let's build something</h2>
+<p>Open to freelance Unreal projects and to on-site Unreal roles in Islamabad. Send a short brief and I'll reply with how I'd approach it.</p>
+<div class="contact">
+<div><small>Email</small><strong id="em">bilalrockz111@gmail.com</strong><br><button class="cbtn" id="cp" type="button">Copy email</button></div>
+<div><small>Phone and WhatsApp</small><strong id="ph">+92 315 6846748</strong><br><a class="cbtn" style="display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);margin-top:8px" href="https://wa.me/923156846748" target="_blank" rel="noopener">Message on WhatsApp</a></div>
+<a href="https://www.artstation.com/bilal_ejaz_777" target="_blank" rel="noopener"><small>Portfolio</small><strong>ArtStation · bilal_ejaz_777</strong></a>
+<a href="https://www.linkedin.com/in/bilal-ejaz-151655200/" target="_blank" rel="noopener"><small>Profile</small><strong>LinkedIn · Bilal Ejaz</strong></a>
+</div>
+<form class="form" id="cform" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+<h3>Send a project brief</h3>
+<input type="hidden" name="form-name" value="contact">
+<p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+<label>Name<input id="f-name" name="name" required autocomplete="name"></label>
+<label>Email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+<label class="full">Type of work<select id="f-type" name="type"><option>Environment art</option><option>Procedural system</option><option>Gameplay programming (C++ / Blueprints)</option><option>Multiplayer / GAS</option><option>Full-time role</option><option>Something else</option></select></label>
+<label class="full">Project details<textarea id="f-msg" name="message" required placeholder="What you're building, engine version, timeline and budget"></textarea></label>
+<div class="row"><button type="submit" id="fsend">Send message</button><span id="fmsg" role="status"></span></div>
+</form>
+<div class="copy">Bilal Ejaz · Islamabad, Pakistan · English, Urdu · +92 315 6846748</div>
+</div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+/* project cards with generated artwork */
+const P=[
+{t:'Planet-scale gravity game',y:'2026 · in progress',e:'UE 5.8',m:'gravity',d:'Cube-sphere procedural planets with per-planet custom gravity, working at planet scale.'},
+{t:'GAS projects upgraded to UE 5.8',y:'2026',e:'UE 5.8 · C++',m:'code',d:'The GASShooter and GASDocumentation Gameplay Ability System samples brought up to date with the 5.8 API.'},
+{t:'Replicated melee combat system',y:'2026',e:'UE5',m:'combat',d:'Interface-driven damage, socket-trace hit detection and server-authoritative replication.'},
+{t:'Agricultural facility recreation',y:'2025',e:'UE5',m:'facility',u:'https://www.artstation.com/artwork/vb8E06',d:'Photorealistic recreation of a real facility.'},
+{t:'Procedural racecourse',y:'2025',e:'UE5',m:'track',img:'img/emerald.jpg',u:'https://www.artstation.com/artwork/ZlEPy1',d:'A Blueprint system that regenerates buildings, HDRI sky and clouds from one input.'},
+{t:'Huge metaverse environment',y:'2022',e:'Unreal Engine',m:'city',u:'https://www.artstation.com/artwork/eJovk3',d:'A multi-month, large-scale world build for an international client.'},
+{t:'Procedural planet',y:'2021',e:'Unreal Engine',m:'planet',u:'https://www.artstation.com/artwork/mDa2l9',d:'A Blueprint planet generator built for a freelance client.'},
+{t:'Earth for The Future They Brought',y:'2021',e:'Unreal Engine',m:'earth',u:'https://www.artstation.com/artwork/28XrWa',d:'Atmospheric scattering, layered clouds and an orbital-mechanics simulation.'},
+{t:'Open-world and countryside environments',y:'2021',e:'UE4',m:'land',u:'https://www.artstation.com/artwork/lxBKQO',d:'Large landscapes for client games.'},
+{t:'Battlefield environment, Cemetery Invaders',y:'2021',e:'UE4',m:'battle',u:'https://www.artstation.com/artwork/8edXBx',d:'Level environment for Creativity 360 Studio.'}
+];
+const C='#5ad1e6',K='#ffb38a',G='#f1ecf7';
+const ridges=(n,base,col)=>{let o='';for(let k=0;k<n;k++){let p=`M0 ${base+k*28}`;for(let x=0;x<=320;x+=20)p+=` L${x} ${(base+k*28-rnd()*40-10).toFixed(0)}`;p+=` L320 180 L0 180Z`;o+=`<path d="${p}" fill="${col}" opacity="${(.25+k*.22).toFixed(2)}"/>`}return o};
+const art={
+gravity:()=>{let o=`<circle cx="160" cy="95" r="46" fill="none" stroke="${C}" stroke-width="2"/><rect x="128" y="63" width="64" height="64" fill="none" stroke="${C}" stroke-opacity=".4" transform="rotate(20 160 95)"/>`;for(let i=0;i<12;i++){const a=i*Math.PI/6,x1=160+Math.cos(a)*84,y1=95+Math.sin(a)*72,x2=160+Math.cos(a)*56,y2=95+Math.sin(a)*52;o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${K}" stroke-width="2"/><circle cx="${x2}" cy="${y2}" r="2.5" fill="${K}"/>`}return o},
+code:()=>{let o=`<text x="40" y="104" font-size="64" fill="${C}" font-family="Chakra Petch,monospace">{ }</text>`;for(let i=0;i<7;i++){o+=`<rect x="140" y="${40+i*16}" width="${(40+rnd()*120).toFixed(0)}" height="7" rx="3" fill="${i%3?G:K}" opacity="${i%3?.35:.85}"/>`}return o},
+combat:()=>{let o='';for(let i=0;i<4;i++)o+=`<path d="M${70+i*8} ${150-i*6} Q160 ${10+i*10} ${260-i*8} ${120+i*4}" fill="none" stroke="${i?C:K}" stroke-width="${i?2:5}" stroke-opacity="${1-i*.2}" stroke-linecap="round"/>`;return o+`<circle cx="255" cy="118" r="11" fill="none" stroke="${K}" stroke-width="3"/><circle cx="255" cy="118" r="22" fill="none" stroke="${K}" stroke-opacity=".4" stroke-width="2"/>`},
+facility:()=>{let o=ridges(1,150,'#4f9a6e');for(let i=0;i<5;i++){const x=30+i*56;o+=`<path d="M${x} 150 L${x} 108 Q${x+24} 82 ${x+48} 108 L${x+48} 150Z" fill="${G}" opacity=".75"/><path d="M${x+24} 150 L${x+24} 92" stroke="#1f1630" stroke-width="2"/>`}return o+`<rect x="250" y="70" width="18" height="80" fill="${K}"/><circle cx="259" cy="66" r="12" fill="${K}"/>`},
+track:()=>{let o=`<path d="M60 140 C 20 60, 140 30, 170 80 S 310 130, 270 60" fill="none" stroke="${G}" stroke-opacity=".25" stroke-width="16" stroke-linecap="round"/><path d="M60 140 C 20 60, 140 30, 170 80 S 310 130, 270 60" fill="none" stroke="${K}" stroke-width="2" stroke-dasharray="8 8"/>`;for(let i=0;i<9;i++){const x=20+rnd()*280,h=14+rnd()*30;o+=`<rect x="${x.toFixed(0)}" y="${(170-h).toFixed(0)}" width="14" height="${h.toFixed(0)}" fill="${C}" opacity=".7"/>`}return o},
+city:()=>{let o='';for(let k=0;k<3;k++)for(let x=0;x<320;x+=18+k*6){const h=20+rnd()*(60+k*30);o+=`<rect x="${x}" y="${(180-h).toFixed(0)}" width="${14+k*5}" height="${h.toFixed(0)}" fill="${k==2?C:G}" opacity="${(.15+k*.25).toFixed(2)}"/>`}return o+`<circle cx="250" cy="40" r="16" fill="${K}"/>`},
+planet:()=>{let o=`<circle cx="160" cy="92" r="62" fill="#1d4f74"/>`;for(let i=0;i<9;i++)o+=`<ellipse cx="${(115+rnd()*90).toFixed(0)}" cy="${(55+rnd()*75).toFixed(0)}" rx="${(10+rnd()*22).toFixed(0)}" ry="${(5+rnd()*10).toFixed(0)}" fill="#4f9a6e"/>`;return o+`<circle cx="160" cy="92" r="62" fill="none" stroke="${C}" stroke-width="3"/><ellipse cx="160" cy="92" rx="110" ry="22" fill="none" stroke="${K}" stroke-width="2" transform="rotate(-14 160 92)"/>`},
+earth:()=>`<circle cx="120" cy="100" r="58" fill="#1d4f74"/><circle cx="120" cy="100" r="66" fill="none" stroke="${C}" stroke-opacity=".5" stroke-width="8"/><ellipse cx="120" cy="100" rx="150" ry="40" fill="none" stroke="${G}" stroke-opacity=".5" stroke-dasharray="3 6"/><circle cx="262" cy="86" r="9" fill="${K}"/><circle cx="20" cy="40" r="18" fill="${K}" opacity=".9"/>`,
+land:()=>ridges(4,100,'#4f9a6e')+`<circle cx="250" cy="44" r="18" fill="${K}"/>`,
+battle:()=>{let o=ridges(2,130,'#6b5a7e');for(let i=0;i<6;i++){const x=30+i*48+rnd()*10;o+=`<path d="M${x} 160 L${x} 128 Q${x+10} 116 ${x+20} 128 L${x+20} 160Z" fill="${G}" opacity=".55"/>`}return o+`<circle cx="70" cy="44" r="20" fill="${C}" opacity=".85"/><ellipse cx="230" cy="48" rx="36" ry="9" fill="${K}"/><ellipse cx="230" cy="42" rx="14" ry="9" fill="${K}" opacity=".7"/>`}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('cards').innerHTML=P.map((p,i)=>{seed=31+i*977;return `<article class="card"><div class="art">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.t)} render" loading="lazy"><span class="ov">In-engine render</span>`:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[p.m]()}</svg>`}</div><div class="body"><div class="meta"><span class="tag e">${esc(p.e)}</span><span class="tag">${esc(p.y)}</span></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.u?`<a class="more" href="${esc(p.u)}" target="_blank" rel="noopener">View on ArtStation →</a>`:`<span class="wip">Code project · demo on request</span>`}</div></article>`}).join('');
+
+
+/* racecourse gallery */
+const R=[['cinder','Cinder Park','Night · neon signage · volumetric cloud'],['emerald','Emerald Racecourse','Sunset · brutalist towers'],['starlight','Starlight Field','Storm sky · spired skyline'],['accord','Accord Racetrack','Bright haze · canyon of towers'],['liberty','Liberty Field','Overcast · smoke plume'],['vortex','Vortex Arena','Thunderhead sky · lit skyline'],['harmony','Harmony Arena','Dusk clouds · twin towers']];
+const rail=document.getElementById('rail'),th=document.getElementById('thumbs');
+rail.innerHTML=R.map(([f,n,d],i)=>`<figure class="slide"><img src="img/${f}.jpg" alt="${esc(n)}, procedural racecourse render" loading="${i?'lazy':'eager'}"><span class="count">${i+1} of ${R.length}</span><figcaption><div><h3>${esc(n)}</h3><div style="color:#d6cde3;font-size:15px;margin-top:4px">${esc(d)}</div></div><div class="meta"><span class="tag">UE5</span><span class="tag">Lumen</span><span class="tag">Blueprint procedural</span></div></figcaption></figure>`).join('');
+th.innerHTML=R.map(([f,n],i)=>`<button type="button" aria-label="Show ${esc(n)}" aria-current="${i===0}"><img src="img/${f}.jpg" alt="" loading="lazy"></button>`).join('');
+let cur=0;
+const go=i=>{cur=(i+R.length)%R.length;rail.scrollTo({left:rail.clientWidth*cur+16*cur,behavior:reduce?'auto':'smooth'})};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sync=()=>{const i=Math.round(rail.scrollLeft/(rail.clientWidth+16));if(i!==cur)cur=i;[...th.children].forEach((b,k)=>b.setAttribute('aria-current',k===cur))};
+rail.addEventListener('scroll',()=>{clearTimeout(rail._t);rail._t=setTimeout(sync,80)});
+th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...th.children].indexOf(b))});
+document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+document.getElementById('next').addEventListener('click',()=>go(cur+1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+
+/* skills */
+const S=[
+['Engines',['Unreal Engine 5','UE 5.8 source builds','Unreal Engine 4']],
+['Programming',['C++','Blueprints','VBScript','LinkedIn C++ Skill Assessment passed']],
+['Rendering',['Nanite','Lumen','Cinematic lighting','Post-processing','Atmosphere and sky systems']],
+['Optimization',['LODs','Culling','Level streaming']],
+['Art',['Environment art','3D modeling','Blender','Quixel Megascans','Level design']],
+['Systems',['Procedural generation','Gameplay Ability System','Multiplayer replication','Combat, spawning, interaction, UI','Custom gravity','Physics simulation']]
+];
+document.getElementById('skl').innerHTML=S.map(([h,l])=>`<div class="sk"><h3>${esc(h)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+
+/* contact form: Netlify Forms when hosted there, email fallback elsewhere */
+const cf=document.getElementById('cform'),fm=document.getElementById('fmsg'),fs=document.getElementById('fsend');
+cf.addEventListener('submit',async e=>{e.preventDefault();fs.disabled=true;fm.textContent='Sending…';
+try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(cf)).toString()});if(!r.ok)throw 0;cf.reset();fm.textContent='Thanks, your message was sent. I usually reply within a day.'}
+catch(err){fm.textContent='The form could not send from here. Please email bilalrockz111@gmail.com or WhatsApp +92 315 6846748.'}
+fs.disabled=false});
+
+/* copy email */
+const cp=document.getElementById('cp');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('em').textContent);cp.textContent='Copied'}catch(e){cp.textContent='Select the address above to copy'}setTimeout(()=>cp.textContent='Copy email',2200)});
+}
+</script>
+</body>
+</html>
