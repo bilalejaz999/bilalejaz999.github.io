@@ -1,0 +1,106 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Open Sans',sans-serif;background:#080808;color:#c8c8c8;overflow-x:hidden}
+h1,h2,h3,h4,h5{font-family:'Poppins',sans-serif}
+a:hover{color:#15B3A4}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal-lbl{opacity:0;letter-spacing:.24em;transition:opacity .55s ease,letter-spacing .55s ease}
+.reveal-lbl.in{opacity:1;letter-spacing:.12em}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+.d4{transition-delay:.32s}.d5{transition-delay:.40s}.d6{transition-delay:.48s}
+
+/* shared */
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.06);color:#888;border:1px solid rgba(255,255,255,0.1);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;font-family:'Poppins',sans-serif}
+.section-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#555;font-family:'Poppins',sans-serif}
+
+/* cards */
+.stat-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:28px 24px;transition:box-shadow .2s,transform .2s,border-color .2s}
+.stat-card:hover{box-shadow:0 8px 32px rgba(0,0,0,0.5);transform:translateY(-2px);border-color:rgba(255,255,255,0.13)}
+.feature-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:32px;transition:box-shadow .25s,transform .25s,border-color .25s}
+.feature-card:hover{box-shadow:0 16px 48px rgba(0,0,0,0.6);transform:translateY(-4px);border-color:rgba(255,255,255,0.16)}
+.testimonial-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:32px;border-left:3px solid rgba(255,255,255,0.12);transition:border-color .2s,box-shadow .2s}
+.testimonial-card:hover{border-left-color:rgba(255,255,255,0.3);box-shadow:0 8px 32px rgba(0,0,0,0.4)}
+
+/* nav */
+.nav-link{color:#555;font-weight:500;font-size:14px;transition:color .15s;cursor:pointer;text-decoration:none}
+.nav-link:hover{color:#e0e0e0}
+
+/* buttons */
+.btn-primary{background:#fff;color:#080808;font-family:'Poppins',sans-serif;font-weight:700;border-radius:10px;transition:all .2s;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn-primary:hover{background:#e8e8e8;box-shadow:0 8px 24px rgba(255,255,255,0.15);transform:translateY(-1px)}
+
+/* hero card anims */
+@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(-2deg)}}
+@keyframes float2{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-10px) rotate(5deg)}}
+@keyframes pulse-ring{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.7);opacity:0}}
+.nfc-card-1{animation:float 5s ease-in-out infinite}
+.nfc-card-2{animation:float2 6s ease-in-out infinite}
+.pulse-ring{animation:pulse-ring 2s ease-out infinite}
+
+/* conveyor */
+@keyframes convL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes convR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.conv-row{will-change:transform}
+
+/* card belt */
+@keyframes nctbeltL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes nctbeltR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.nctbelt-row{will-change:transform}
+.nctbelt-label{font:700 11px 'Poppins',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#15B3A4;margin:0 0 12px}
+.nctbelt-h2{font:700 clamp(1.6rem,4vw,2.3rem)/1.15 'Poppins',sans-serif;color:#fff;margin:0 0 12px}
+.nctbelt-sub{color:#666;max-width:480px;margin:0 auto;font-size:15px;line-height:1.7}
+
+:focus-visible{outline:2px solid rgba(255,255,255,0.4);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.reveal-lbl{opacity:1;transform:none;letter-spacing:.12em}
+  .nfc-card-1,.nfc-card-2,.pulse-ring,.conv-row,.nctbelt-row{animation:none !important}
+}
+
+.nectech-landing-root{background:#080808;min-height:100vh}
+@media(min-width:768px){#navLinks{display:flex !important}}
+
+/* Shop CTA + industries: reflow on smaller screens */
+@media (max-width: 900px){
+  .nct-ind-grid{ grid-template-columns:repeat(2,1fr) !important; }
+}
+@media (max-width: 768px){
+  .nct-shop-grid{ grid-template-columns:1fr !important; gap:40px !important; }
+}
+
+/* MOBILE RESPONSIVENESS */
+.nectech-landing-root .badge{ flex-wrap:wrap; line-height:1.45; }
+@media (max-width: 900px){
+  .nectech-landing-root [style*="grid-template-columns:repeat(4,1fr)"]{ grid-template-columns:repeat(2,1fr) !important; }
+  .nct-ind-grid{ grid-template-columns:repeat(2,1fr) !important; }
+  .nct-logo-grid{ grid-template-columns:repeat(2,1fr) !important; row-gap:18px !important; }
+}
+@media (max-width: 768px){
+  .nectech-landing-root [style*="grid-template-columns:1fr 1fr"]{ grid-template-columns:1fr !important; gap:40px !important; }
+  .nectech-landing-root [style*="grid-template-columns:repeat(3,1fr)"]{ grid-template-columns:1fr !important; }
+  .nct-shop-grid{ grid-template-columns:1fr !important; gap:36px !important; }
+  .nectech-landing-root [style*="grid-template-columns:2fr 1fr 1fr 1fr"]{ grid-template-columns:1fr 1fr !important; gap:28px !important; }
+  .nectech-landing-root [style*="padding:96px 16px"]{ padding:60px 16px !important; }
+  .nectech-landing-root [style*="padding:110px 16px 80px"]{ padding:96px 16px 48px !important; }
+  .nectech-landing-root [style*="padding:88px 0 100px"]{ padding:56px 0 64px !important; }
+  .nectech-landing-root [style*="padding:80px 16px"]{ padding:48px 16px !important; }
+  .nectech-landing-root [style*="min-height:100vh"]{ min-height:0 !important; }
+  .nectech-landing-root [style*="height:400px"]{ height:300px !important; }
+  .nectech-landing-root h2{ font-size:clamp(1.5rem,6vw,2rem) !important; }
+  .nectech-landing-root .btn-primary{ justify-content:center; }
+  .nectech-landing-root [style*="grid-template-columns:repeat(2,1fr)"]{ grid-template-columns:1fr !important; }
+}
+@media (max-width: 480px){
+  .nectech-landing-root [style*="grid-template-columns:repeat(4,1fr)"]{ grid-template-columns:1fr 1fr !important; }
+  .nct-logo-grid{ grid-template-columns:1fr 1fr !important; }
+  .nectech-landing-root [style*="grid-template-columns:2fr 1fr 1fr 1fr"]{ grid-template-columns:1fr !important; }
+}
+
+/* footer (moved from inline hover handlers) */
+.soc{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:center;color:#444;cursor:pointer;transition:all .15s}
+.soc:hover{color:#aaa;border-color:rgba(255,255,255,0.14)}
+.fhead{font-family:'Poppins',sans-serif;font-weight:600;font-size:12px;color:#666;margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase}
+.flist{list-style:none;display:flex;flex-direction:column;gap:9px}
+.flist a{color:#333;font-size:13px;text-decoration:none;transition:color .15s}
+.flist a:hover{color:#888}
