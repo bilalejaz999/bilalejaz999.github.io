@@ -268,6 +268,10 @@ const NS='http://www.w3.org/2000/svg';
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 
 /* project cards with generated artwork */
+/* F: newest featured projects, shown first (kept apart from P so P's generated artwork stays the same) */
+const F=[
+{t:'Interstellar mod for Juno: New Origins',y:'2026',e:'Juno: New Origins mod',m:'planet',img:'img/interstellar.jpg',o:'',u:'https://www.simplerockets.com/Mods/View/363183/Interstellar',l:'View on SimpleRockets →',d:'Adds three star systems beyond Juno, with four new stars and 15 planets and moons at real light-year distances. Version 2.0 brings a star chart, an autopilot that flies to and orbits any body, a jump drive and support for your own star systems. Requires the Juno Harmony mod.'}
+];
 const P=[
 {t:'Planet-scale gravity game',y:'2026 · in progress',e:'UE 5.8',m:'gravity',d:'Cube-sphere procedural planets with per-planet custom gravity, working at planet scale.'},
 {t:'GAS projects upgraded to UE 5.8',y:'2026',e:'UE 5.8 · C++',m:'code',d:'The GASShooter and GASDocumentation Gameplay Ability System samples brought up to date with the 5.8 API.'},
@@ -295,7 +299,8 @@ land:()=>ridges(4,100,'#4f9a6e')+`<circle cx="250" cy="44" r="18" fill="${K}"/>`
 battle:()=>{let o=ridges(2,130,'#6b5a7e');for(let i=0;i<6;i++){const x=30+i*48+rnd()*10;o+=`<path d="M${x} 160 L${x} 128 Q${x+10} 116 ${x+20} 128 L${x+20} 160Z" fill="${G}" opacity=".55"/>`}return o+`<circle cx="70" cy="44" r="20" fill="${C}" opacity=".85"/><ellipse cx="230" cy="48" rx="36" ry="9" fill="${K}"/><ellipse cx="230" cy="42" rx="14" ry="9" fill="${K}" opacity=".7"/>`}
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('cards').innerHTML=P.map((p,i)=>{seed=31+i*977;return `<article class="card"><div class="art">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.t)} render" loading="lazy"><span class="ov">In-engine render</span>`:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[p.m]()}</svg>`}</div><div class="body"><div class="meta"><span class="tag e">${esc(p.e)}</span><span class="tag">${esc(p.y)}</span></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.u?`<a class="more" href="${esc(p.u)}" target="_blank" rel="noopener">View on ArtStation →</a>`:`<span class="wip">Code project · demo on request</span>`}</div></article>`}).join('');
+const card=(p,i)=>{seed=31+i*977;const ov=p.o??'In-engine render';return `<article class="card"><div class="art">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.t)} render" loading="lazy">${ov?`<span class="ov">${esc(ov)}</span>`:''}`:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[p.m]()}</svg>`}</div><div class="body"><div class="meta"><span class="tag e">${esc(p.e)}</span><span class="tag">${esc(p.y)}</span></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.u?`<a class="more" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.l||'View on ArtStation →')}</a>`:`<span class="wip">Code project · demo on request</span>`}</div></article>`};
+document.getElementById('cards').innerHTML=F.map(card).join('')+P.map(card).join('');
 
 
 /* racecourse gallery */
