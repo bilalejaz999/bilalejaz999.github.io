@@ -48,16 +48,16 @@ header.top nav a{text-decoration:none;color:var(--mute)}
 header.top nav a:hover{color:var(--ink)}
 
 /* intro */
-.intro{padding-block:clamp(56px,9vw,120px) clamp(48px,7vw,88px)}
-.intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:40px 64px;align-items:end}
-.intro h1{font-size:clamp(34px,4.6vw,56px);max-width:17ch}
-.intro .bio{margin-top:28px;max-width:60ch;color:#cfcdc6;font-size:18px}
+.intro{padding-block:clamp(44px,6vw,84px) clamp(44px,5vw,64px)}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:32px 64px;align-items:end}
+.intro h1{font-size:clamp(30px,3.7vw,46px);max-width:20ch}
+.intro .bio{margin-top:22px;max-width:60ch;color:#cfcdc6;font-size:18px}
 .intro .bio+.bio{margin-top:14px}
-.links{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:32px;font-size:16px}
+.links{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font-size:16px}
 .links a{text-decoration:underline;text-decoration-color:var(--line2)}
 .links a:hover{text-decoration-color:var(--acc)}
 .portrait{margin:0}
-.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;filter:saturate(.85)}
+.portrait img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 30%;filter:saturate(.85)}
 .portrait figcaption{margin-top:10px}
 .status{display:flex;align-items:baseline;gap:10px;margin-top:22px;color:var(--mute);font-size:15.5px}
 .status::before{content:"";flex:none;width:7px;height:7px;background:var(--acc);transform:translateY(-2px)}
@@ -70,23 +70,21 @@ section{border-top:1px solid var(--line)}
 .sechead p{color:var(--mute);max-width:62ch;margin-top:10px}
 
 /* racecourse feature */
-.race{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px 40px}
-.stage{margin:0;position:relative;background:#000;aspect-ratio:1161/560;overflow:hidden}
-.stage img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
-.stage figcaption{position:absolute;left:0;bottom:0;padding:10px 14px;background:rgba(10,10,9,.72);font:13px/1.4 var(--mono);color:#d6d4cd}
+.race{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"stage side" "about about";gap:24px 40px;padding-top:clamp(40px,5vw,64px)}
+.race .side{grid-area:side;display:flex;flex-direction:column}
+.race .side h2{font-size:clamp(26px,3vw,34px);margin-top:10px}
+.race .side>p{color:var(--mute);margin:12px 0 22px;font-size:16px}
+.stage{grid-area:stage;margin:0;position:relative;background:#000;min-height:380px;overflow:hidden}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.stage figcaption{position:absolute;left:0;bottom:0;padding:9px 14px;background:rgba(10,10,9,.74);font:13px/1.4 var(--mono);color:#d6d4cd}
 .cities{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .cities li{border-bottom:1px solid var(--line)}
-.cities button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:28px 1fr;gap:2px 10px;width:100%;padding:11px 4px}
-.cities button .n{font:13px/1.9 var(--mono);color:var(--faint);grid-row:span 2}
-.cities button b{font-weight:500}
-.cities button small{color:var(--faint);font-size:14px}
-.cities button:hover b{color:#fff}
-.cities button[aria-pressed=true] b{color:var(--acc)}
-.cities button[aria-pressed=true] .n{color:var(--acc)}
+.cities button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:baseline;width:100%;padding:9px 2px;font-size:16px}
+.cities button .n{font:12.5px var(--mono);color:var(--faint)}
+.cities button:hover{color:#fff}
+.cities button[aria-pressed=true],.cities button[aria-pressed=true] .n{color:var(--acc)}
 .cities button:focus-visible{outline-offset:-2px}
-.race .about{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 40px;align-items:start}
-.race .about p{max-width:66ch;color:#cfcdc6}
-
+.race .about{grid-area:about;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px}
 /* project blocks */
 .feature{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 48px;align-items:center}
 .feature .shot{background:#000;aspect-ratio:1462/575;overflow:hidden}
@@ -159,9 +157,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 
 @media (max-width:900px){
   .intro .wrap{grid-template-columns:minmax(0,1fr) 150px;gap:32px}
-  .race{grid-template-columns:minmax(0,1fr)}
+  .race{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "side" "about"}
+  .stage{min-height:0;aspect-ratio:16/9}
   .cities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
-  .race .about{grid-template-columns:minmax(0,1fr)}
   .feature{grid-template-columns:minmax(0,1fr)}
   .row{grid-template-columns:minmax(0,1fr)}
   .row .st{text-align:left}
@@ -179,6 +177,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   .sechead,.job,.edu{grid-template-columns:minmax(0,1fr)}
   .envs{grid-template-columns:minmax(0,1fr);gap:44px}
   .stage{aspect-ratio:4/3}
+  .stage figcaption{font-size:12px;padding:7px 10px}
   .cities{grid-template-columns:minmax(0,1fr)}
   form{grid-template-columns:minmax(0,1fr)}
   .cl li{grid-template-columns:minmax(0,1fr)}
@@ -217,21 +216,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   </figure>
 </div></div>
 
-<section id="work"><div class="wrap sec">
-  <div class="sechead">
-    <div class="label">Selected work</div>
-    <div>
-      <h2>Procedural racecourse</h2>
-      <p>One Blueprint places the buildings and swaps the HDRI sky and clouds from a single integer input. Change the number and the level becomes a different city. All seven below came out of the same tool.</p>
-    </div>
-  </div>
-
+<section id="work"><div class="wrap sec" style="padding-top:0">
   <div class="race">
     <figure class="stage" id="stage">
       <img id="stageImg" src="img/cinder.jpg" alt="Cinder Park, procedural racecourse render in Unreal Engine 5">
-      <figcaption id="stageCap">01 / 07 · Cinder Park</figcaption>
+      <figcaption id="stageCap">01 / 07 · Cinder Park · Night, neon signage, volumetric cloud</figcaption>
     </figure>
-    <ol class="cities" id="cities" aria-label="Choose a city"></ol>
+    <div class="side">
+      <div class="label">Selected work</div>
+      <h2>Procedural racecourse</h2>
+      <p>One Blueprint places the buildings and swaps the HDRI sky and clouds from a single integer input. Change the number and the level becomes a different city. All seven here came out of the same tool.</p>
+      <ol class="cities" id="cities" aria-label="Choose a city"></ol>
+    </div>
     <div class="about">
       <p class="mono">2025 · UE5 · Blueprints · Lumen</p>
       <a class="mono" href="https://www.artstation.com/artwork/ZlEPy1" target="_blank" rel="noopener">Full set on ArtStation ↗</a>
@@ -353,10 +349,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const R=[['cinder','Cinder Park','Night, neon signage, volumetric cloud'],['emerald','Emerald Racecourse','Sunset, brutalist towers'],['starlight','Starlight Field','Storm sky, spired skyline'],['accord','Accord Racetrack','Bright haze, canyon of towers'],['liberty','Liberty Field','Overcast, smoke plume'],['vortex','Vortex Arena','Thunderhead sky, lit skyline'],['harmony','Harmony Arena','Dusk clouds, twin towers']];
 const list=document.getElementById('cities'),img=document.getElementById('stageImg'),cap=document.getElementById('stageCap');
 const pad=n=>String(n).padStart(2,'0');
-list.innerHTML=R.map(([f,n,d],i)=>`<li><button type="button" aria-pressed="${i===0}" data-i="${i}"><span class="n">${pad(i+1)}</span><b>${esc(n)}</b><small>${esc(d)}</small></button></li>`).join('');
+list.innerHTML=R.map(([f,n,d],i)=>`<li><button type="button" aria-pressed="${i===0}" data-i="${i}" title="${esc(d)}"><span class="n">${pad(i+1)}</span>${esc(n)}</button></li>`).join('');
 R.forEach(([f])=>{const p=new Image();p.src=`img/${f}.jpg`});
 let cur=0;
-const show=i=>{cur=(i+R.length)%R.length;const [f,n]=R[cur];img.src=`img/${f}.jpg`;img.alt=`${n}, procedural racecourse render in Unreal Engine 5`;cap.textContent=`${pad(cur+1)} / ${pad(R.length)} · ${n}`;[...list.querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-pressed',k===cur))};
+const show=i=>{cur=(i+R.length)%R.length;const [f,n,d]=R[cur];img.src=`img/${f}.jpg`;img.alt=`${n}, procedural racecourse render in Unreal Engine 5`;cap.textContent=`${pad(cur+1)} / ${pad(R.length)} · ${n} · ${d}`;[...list.querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-pressed',k===cur))};
 list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
 list.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();show(cur+1);list.querySelectorAll('button')[cur].focus()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();show(cur-1);list.querySelectorAll('button')[cur].focus()}});
 
