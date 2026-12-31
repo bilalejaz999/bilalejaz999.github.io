@@ -1,8 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Cover art for WakeProof">
 <rect width="640" height="360" fill="#181816"/>
 <g stroke="#22211f" stroke-width="1"><path d="M40 0V360" /><path d="M80 0V360" /><path d="M120 0V360" /><path d="M160 0V360" /><path d="M200 0V360" /><path d="M240 0V360" /><path d="M280 0V360" /><path d="M320 0V360" /><path d="M360 0V360" /><path d="M400 0V360" /><path d="M440 0V360" /><path d="M480 0V360" /><path d="M520 0V360" /><path d="M560 0V360" /><path d="M600 0V360" /><path d="M0 40H640" /><path d="M0 80H640" /><path d="M0 120H640" /><path d="M0 160H640" /><path d="M0 200H640" /><path d="M0 240H640" /><path d="M0 280H640" /><path d="M0 320H640" /></g>
-<g transform="translate(430 170)" fill="none" stroke="#e6a34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle r="80"/><path d="M0 -45v45l30 20"/><path d="M-70 -95l-30 25M70 -95l30 25M-55 75l-20 25M55 75l20 25"/></g>
-<text x="36" y="56" fill="#6f6d66" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="18" letter-spacing="1.5">ANDROID</text>
-<text x="36" y="312" fill="#ecebe6" font-family="Schibsted Grotesk, Helvetica, Arial, sans-serif" font-size="36" font-weight="600">WakeProof</text>
-<rect x="36" y="328" width="56" height="4" fill="#e6a34a"/>
+<g transform="translate(320 180) scale(1.15)" fill="none" stroke="#e6a34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle r="80"/><path d="M0 -45v45l30 20"/><path d="M-70 -95l-30 25M70 -95l30 25M-55 75l-20 25M55 75l20 25"/></g>
 </svg>
