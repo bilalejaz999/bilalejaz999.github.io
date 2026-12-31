@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 :root{
   color-scheme:dark;
@@ -104,6 +105,30 @@ section{border-top:1px solid var(--line)}
 .env h3{font-size:19px;font-weight:600}
 .env p{color:var(--mute);margin-top:6px;font-size:16px}
 .env .src{font-size:15px;margin-top:8px;display:inline-block}
+
+/* project cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.card{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);transition:border-color .2s ease,transform .2s ease}
+.card:hover{border-color:var(--line2);transform:translateY(-3px)}
+.thumb{display:block;position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#0d0d0c;border:0;border-bottom:1px solid var(--line);margin:0;padding:0;font:inherit;color:inherit}
+button.thumb{cursor:zoom-in}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.card:hover .thumb img{transform:scale(1.035)}
+.thumb img[src*="reel"]{object-position:50% 42%}
+.thumb .zoom{position:absolute;right:10px;bottom:10px;padding:4px 9px;background:rgba(10,10,9,.78);font-size:12px;color:#d6d4cd;opacity:0;transition:opacity .2s}
+.card:hover .zoom,button.thumb:focus-visible .zoom{opacity:1}
+.cbody{display:flex;flex-direction:column;gap:6px;flex:1;padding:18px 20px 20px}
+.cbody h3{font-size:18.5px;font-weight:600}
+.cbody p{color:var(--mute);font-size:15.5px}
+.cbody .st{margin-top:auto;padding-top:12px;color:var(--acc)}
+#lb{border:0;padding:0;background:transparent;max-width:min(94vw,1400px);max-height:92vh}
+#lb::backdrop{background:rgba(8,8,7,.9)}
+#lb img{max-width:100%;max-height:86vh;width:auto;margin:0 auto}
+#lb button{display:block;margin:12px auto 0;font:500 14px var(--mono);color:var(--ink);background:none;border:1px solid var(--line2);padding:8px 16px;cursor:pointer}
+header.top nav a.on{color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:6px}
+html.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+html.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html.js .reveal{opacity:1;transform:none;transition:none}.card,.thumb img{transition:none}}
 
 /* code rows */
 .rows{border-top:1px solid var(--line)}
@@ -266,12 +291,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <p>Recent work that isn't on ArtStation yet. Demos and videos are available on request.</p>
     </div>
   </div>
-  <div class="rows">
-    <div class="row"><div class="mono">Dec 2026 · Unreal · Blueprints</div><div><h3>COEGAME, multiplayer shooter</h3><p>A first-person multiplayer shooter I'm rebuilding. The view now shows only the hands, forearms and gun at a steady eye height, and a random landing shake of up to 28° became a consistent dip of about 1°. Vaulting works on walls from 1.1 to 3.3 m, wall running has sound, footsteps play once per step, and the HUD has a cleaner layout for health, armour, grapple, weapon and ammo. Reloading now works on all nine guns, dropped guns keep their own ammo, and enemies no longer shoot through walls. One test map went from 488 script errors to none, and two-player shooting, reloading and vaulting passed automated test games.</p><img src="img/coegame.jpg" alt="Six first-person views from COEGAME: rifle, aiming down sights, pistol and movement, with the health and ammo HUD" width="1920" height="720" loading="lazy"></div><div class="mono st">In progress</div></div>
-    <div class="row"><div class="mono">Dec 2026 · Blender</div><div><h3>Nectechh NFC card product reel</h3><p>A 20-second vertical product animation for Nectechh, the NFC business card brand I run: paper cards, a card spin, a logo close-up, a phone tap opening the website and a logo ending. Built from the real card artwork and rendered in 4K with sound, plus a 1080×1920 cut for Reels.</p><img class="tall" src="img/nectechh-reel.jpg" alt="Closing frame of the Nectechh reel: a black NFC card above the words Less paper. More connection." width="1080" height="1920" loading="lazy"></div><div class="mono st">Video on request</div></div>
-    <div class="row"><div class="mono">2026 · UE 5.8</div><div><h3>Planet-scale gravity game</h3><p>Cube-sphere procedural planets with per-planet custom gravity, working at planet scale.</p></div><div class="mono st">In progress</div></div>
-    <div class="row"><div class="mono">2026 · UE 5.8 · C++</div><div><h3>GAS projects upgraded to UE 5.8</h3><p>The GASShooter and GASDocumentation Gameplay Ability System samples, brought up to date from a source build of 5.8, fixing deprecated engine APIs across both codebases.</p></div><div class="mono st">Demo on request</div></div>
-    <div class="row"><div class="mono">2026 · UE5</div><div><h3>Replicated melee combat system</h3><p>Interface-driven damage, socket-trace hit detection with AnimNotifyState, and server-authoritative replication (RepNotify health, Multicast effects).</p></div><div class="mono st">Demo on request</div></div>
+  <div class="cards">
+    <article class="card"><button class="thumb real" type="button" data-full="img/coegame.jpg" aria-label="View larger: Six first-person views from COEGAME: rifle, aiming down sights, pistol and movement, with the health and ammo HUD"><img src="img/coegame.jpg" alt="Six first-person views from COEGAME: rifle, aiming down sights, pistol and movement, with the health and ammo HUD" loading="lazy"><span class="zoom mono">View</span></button><div class="cbody"><div class="mono">Dec 2026 · Unreal · Blueprints</div><h3>COEGAME, multiplayer shooter</h3><p>A first-person multiplayer shooter I'm rebuilding. The view now shows only the hands, forearms and gun at a steady eye height, and a random landing shake of up to 28° became a consistent dip of about 1°. Vaulting works on walls from 1.1 to 3.3 m, wall running has sound, footsteps play once per step, and the HUD has a cleaner layout for health, armour, grapple, weapon and ammo. Reloading now works on all nine guns, dropped guns keep their own ammo, and enemies no longer shoot through walls. One test map went from 488 script errors to none, and two-player shooting, reloading and vaulting passed automated test games.</p><div class="mono st">In progress</div></div></article>
+    <article class="card"><button class="thumb real" type="button" data-full="img/nectechh-reel.jpg" aria-label="View larger: Closing frame of the Nectechh reel: a black NFC card above the words Less paper. More connection."><img src="img/nectechh-reel.jpg" alt="Closing frame of the Nectechh reel: a black NFC card above the words Less paper. More connection." loading="lazy"><span class="zoom mono">View</span></button><div class="cbody"><div class="mono">Dec 2026 · Blender</div><h3>Nectechh NFC card product reel</h3><p>A 20-second vertical product animation for Nectechh, the NFC business card brand I run: paper cards, a card spin, a logo close-up, a phone tap opening the website and a logo ending. Built from the real card artwork and rendered in 4K with sound, plus a 1080×1920 cut for Reels.</p><div class="mono st">Video on request</div></div></article>
+    <article class="card"><div class="thumb gen"><img src="img/thumbs/planet-gravity.svg" alt="Cover art for Planet-scale gravity game" width="640" height="360" loading="lazy"></div><div class="cbody"><div class="mono">2026 · UE 5.8</div><h3>Planet-scale gravity game</h3><p>Cube-sphere procedural planets with per-planet custom gravity, working at planet scale.</p><div class="mono st">In progress</div></div></article>
+    <article class="card"><div class="thumb gen"><img src="img/thumbs/gas-upgrade.svg" alt="Cover art for GAS projects upgraded to UE 5.8" width="640" height="360" loading="lazy"></div><div class="cbody"><div class="mono">2026 · UE 5.8 · C++</div><h3>GAS projects upgraded to UE 5.8</h3><p>The GASShooter and GASDocumentation Gameplay Ability System samples, brought up to date from a source build of 5.8, fixing deprecated engine APIs across both codebases.</p><div class="mono st">Demo on request</div></div></article>
+    <article class="card"><div class="thumb gen"><img src="img/thumbs/melee-combat.svg" alt="Cover art for Replicated melee combat system" width="640" height="360" loading="lazy"></div><div class="cbody"><div class="mono">2026 · UE5</div><h3>Replicated melee combat system</h3><p>Interface-driven damage, socket-trace hit detection with AnimNotifyState, and server-authoritative replication (RepNotify health, Multicast effects).</p><div class="mono st">Demo on request</div></div></article>
   </div>
 </div></section>
 
@@ -283,14 +308,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <p>Machine-learning research, apps that call large language models, and small automations that run my days. Everything here is my own work; code walkthroughs are available on request.</p>
     </div>
   </div>
-  <div class="rows">
-    <div class="row"><div class="mono">2026 · Python · ML</div><div><h3>Machine failure prediction</h3><p>My final-year physics research. Six classifiers, from logistic regression, KNN and SVM to decision trees, random forest and XGBoost, compared on the AI4I 2020 predictive-maintenance dataset. Failures are rare, so the study handles class imbalance with class weighting and SMOTENC, adds physics-based features such as temperature difference, mechanical power and a wear-stress index, and checks that what the models learn stays physically consistent.</p></div><div class="mono st">In progress</div></div>
-    <div class="row"><div class="mono">2026 · Android · Claude API</div><div><h3>Mental Space feed scanner</h3><p>Share an Instagram or X post to the app, as text or screenshots, and it names the hooks built to keep you scrolling. With an API key it sends the text and images to Claude through the Anthropic Messages API, with a model you can choose; without one it falls back to free keyword tagging on the phone. The key stays in the app's private storage.</p></div><div class="mono st">APK on request</div></div>
-    <div class="row"><div class="mono">2026 · Apps Script · AI agents</div><div><h3>AI daily brief for Runway</h3><p>A scheduled AI task reads my university to-do sheet and writes a short daily brief. A Google Apps Script backend syncs it into Runway, my Android focus app, which raises a notification; the same brief is emailed morning and evening. A weekly job also moves my WhatsApp to-do group into Google Drive and merges dated items into the app's timeline.</p></div><div class="mono st">In daily use</div></div>
-    <div class="row"><div class="mono">2026 · Android</div><div><h3>Payment Workflow Assistant</h3><p>Automates the taps through a mobile wallet's Send Money flow up to the amount screen, then hands control back so the person confirms the payment themselves. Has its own small backend.</p></div><div class="mono st">Private</div></div>
-    <div class="row"><div class="mono">2026 · NodeMCU · IoT</div><div><h3>Remote PC power switch</h3><p>A NodeMCU board and relay that turn my desktop on and off from a phone app, with device data kept in a Google Sheet. It lets a daily automated job-search routine start the PC when it needs it.</p></div><div class="mono st">In daily use</div></div>
-    <div class="row"><div class="mono">2026 · Python · Data mining</div><div><h3>Data Mining course projects</h3><p>For NUST's DS-406: a failure-prediction classification study on the MetroPT-3 train air-compressor sensor data, and a comparison of Apriori and FP-Growth association rule mining on the UCI Mushroom dataset.</p></div><div class="mono st">Coursework</div></div>
-    <div class="row"><div class="mono">2026 · AI coding agents</div><div><h3>Building with AI agents</h3><p>I build my Android and Windows apps (Runway, WakeProof, Study Station, Mental Space and others) with AI coding agents such as Claude Code: I write the spec, review and test every build, and keep refining it in daily use.</p></div><div class="mono st">See Apps below</div></div>
+  <div class="cards">
+    <article class="card"><div class="thumb gen"><img src="img/thumbs/failure-prediction.svg" alt="Cover art for Machine failure prediction" width="640" height="360" loading="lazy"></div><div class="cbody"><div class="mono">2026 · Python · ML</div><h3>Machine failure prediction</h3><p>My final-year physics research. Six classifiers, from logistic regression, KNN and SVM to decision trees, random forest and XGBoost, compared on the AI4I 2020 predictive-maintenance dataset. Failures are rare, so the study handles class imbalance with class weighting and SMOTENC, adds physics-based features such as temperature difference, mechanical power and a wear-stress index, and checks that what the models learn stays physically consistent.</p><div class="mono st">In progress</div></div></article>
+    <article class="card"><div class="thumb gen"><img src="img/thumbs/feed-scanner.svg" alt="Cover art for Mental Space feed scanner" width="640" height="360" loading="lazy"></div><div class="cbody"><div class="mono">2026 · Android · Claude API</div><h3>Mental Space feed scanner</h3><p>Share an Instagram or X post to the app, as text or screenshots, and it names the hooks built to keep you scrolling. With an API key it sends the text and images to Claude through the Anthropic Messages API, with a model you can choose; without one it falls back to free keyword tagging on the phone. The key stays in the app's private storage.</p><div class="mono st">APK on request</div></div></article>
+    <article class="card"><div class="thumb gen"><img src="img/thumbs/ai-brief.svg" alt="Cover art for AI daily brief for Runway" width="640" height="360" loading="lazy"></div><div class="cbody"><div class="mono">2026 · Apps Script · AI agents</div><h3>AI daily brief for Runway</h3><p>A scheduled AI task reads my university to-do sheet and writes a short daily brief. A Google Apps Script backend syncs it into Runway, my Android focus app, which raises a notification; the same brief is emailed morning and evening. A weekly job also moves my WhatsApp to-do group into Google Drive and merges dated items into the app's timeline.</p><div class="mono st">In daily use</div></div></article>
+    <article class="card"><div class="thumb gen"><img src="img/thumbs/payment-workflow.svg" alt="Cover art for Payment Workflow Assistant" width="640" height="360" loading="lazy"></div><div class="cbody"><div class="mono">2026 · Android</div><h3>Payment Workflow Assistant</h3><p>Automates the taps through a mobile wallet's Send Money flow up to the amount screen, then hands control back so the person confirms the payment themselves. Has its own small backend.</p><div class="mono st">Private</div></div></article>
+    <article class="card"><div class="thumb gen"><img src="img/thumbs/pc-power.svg" alt="Cover art for Remote PC power switch" width="640" height="360" loading="lazy"></div><div class="cbody"><div class="mono">2026 · NodeMCU · IoT</div><h3>Remote PC power switch</h3><p>A NodeMCU board and relay that turn my desktop on and off from a phone app, with device data kept in a Google Sheet. It lets a daily automated job-search routine start the PC when it needs it.</p><div class="mono st">In daily use</div></div></article>
+    <article class="card"><div class="thumb gen"><img src="img/thumbs/data-mining.svg" alt="Cover art for Data Mining course projects" width="640" height="360" loading="lazy"></div><div class="cbody"><div class="mono">2026 · Python · Data mining</div><h3>Data Mining course projects</h3><p>For NUST's DS-406: a failure-prediction classification study on the MetroPT-3 train air-compressor sensor data, and a comparison of Apriori and FP-Growth association rule mining on the UCI Mushroom dataset.</p><div class="mono st">Coursework</div></div></article>
+    <article class="card"><div class="thumb gen"><img src="img/thumbs/ai-agents.svg" alt="Cover art for Building with AI agents" width="640" height="360" loading="lazy"></div><div class="cbody"><div class="mono">2026 · AI coding agents</div><h3>Building with AI agents</h3><p>I build my Android and Windows apps (Runway, WakeProof, Study Station, Mental Space and others) with AI coding agents such as Claude Code: I write the spec, review and test every build, and keep refining it in daily use.</p><div class="mono st">See Apps below</div></div></article>
   </div>
 </div></section>
 
@@ -302,13 +327,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <p>Tools I built for my own days as a student, used daily on my phone and PC, built with AI coding tools from idea to working app. Store releases are coming; APKs and source code are available on request.</p>
     </div>
   </div>
-  <div class="rows">
-    <div class="row"><div class="mono">2026 · Android · Kotlin</div><div><h3>Runway</h3><p>A home screen and live wallpaper that keeps the semester in view: a colour tide for the day and term, hours left before each exam, slow apps that open only after a wait and a written reason, a calmer notification inbox, focus timers and XP for real study. Syncs with Study Station, its Windows companion, through a Google Sheet.</p></div><div class="mono st">v2.8 · APK on request</div></div>
-    <div class="row"><div class="mono">2026 · Android</div><div><h3>WakeProof</h3><p>An alarm you can't snooze from bed. It only stops once the camera sees you at a mirror after washing your face, or once you solve maths hard enough that you have to sit up, and it keeps beeping for five more minutes after that.</p></div><div class="mono st">v1.8 · APK on request</div></div>
-    <div class="row"><div class="mono">2026 · Windows · Python</div><div><h3>Study Station</h3><p>Runway's companion for the PC. It locks the computer into study-only mode for set hours, shows the day as a timeline wallpaper and a web dashboard, and syncs focus time with the phone.</p></div><div class="mono st">Source on request</div></div>
-    <div class="row"><div class="mono">2026 · Android · Kotlin · CameraX</div><div><h3>MotionCam</h3><p>Turns one phone into a Wi-Fi motion camera and another into a viewer that gets a ping with a snapshot when something moves. Motion detection runs on the phone, it streams over a small built-in web server, viewers find the camera by themselves on the network, and nothing goes to the cloud.</p></div><div class="mono st">APK on request</div></div>
-    <div class="row"><div class="mono">2026 · Android · Web</div><div><h3>EchoField</h3><p>An experiment that maps a room with sound. The phone plays short chirps, listens for echoes and combines them with its motion sensors and camera into 2D and 3D views of the space. Comes with a browser simulation and automated tests.</p></div><div class="mono st">v1.3 · APK on request</div></div>
-    <div class="row"><div class="mono">2026 · Android</div><div><h3>Mental Space</h3><p>A calm place to sort thoughts into what you are, what you do and who you belong with, plus a feed scanner: share an Instagram or X post to it and it tags the hooks built to keep you scrolling, on the phone or with the Claude API.</p></div><div class="mono st">APK on request</div></div>
+  <div class="cards">
+    <article class="card"><div class="thumb gen"><img src="img/thumbs/runway.svg" alt="Cover art for Runway" width="640" height="360" loading="lazy"></div><div class="cbody"><div class="mono">2026 · Android · Kotlin</div><h3>Runway</h3><p>A home screen and live wallpaper that keeps the semester in view: a colour tide for the day and term, hours left before each exam, slow apps that open only after a wait and a written reason, a calmer notification inbox, focus timers and XP for real study. Syncs with Study Station, its Windows companion, through a Google Sheet.</p><div class="mono st">v2.8 · APK on request</div></div></article>
+    <article class="card"><div class="thumb gen"><img src="img/thumbs/wakeproof.svg" alt="Cover art for WakeProof" width="640" height="360" loading="lazy"></div><div class="cbody"><div class="mono">2026 · Android</div><h3>WakeProof</h3><p>An alarm you can't snooze from bed. It only stops once the camera sees you at a mirror after washing your face, or once you solve maths hard enough that you have to sit up, and it keeps beeping for five more minutes after that.</p><div class="mono st">v1.8 · APK on request</div></div></article>
+    <article class="card"><div class="thumb gen"><img src="img/thumbs/study-station.svg" alt="Cover art for Study Station" width="640" height="360" loading="lazy"></div><div class="cbody"><div class="mono">2026 · Windows · Python</div><h3>Study Station</h3><p>Runway's companion for the PC. It locks the computer into study-only mode for set hours, shows the day as a timeline wallpaper and a web dashboard, and syncs focus time with the phone.</p><div class="mono st">Source on request</div></div></article>
+    <article class="card"><div class="thumb gen"><img src="img/thumbs/motioncam.svg" alt="Cover art for MotionCam" width="640" height="360" loading="lazy"></div><div class="cbody"><div class="mono">2026 · Android · Kotlin · CameraX</div><h3>MotionCam</h3><p>Turns one phone into a Wi-Fi motion camera and another into a viewer that gets a ping with a snapshot when something moves. Motion detection runs on the phone, it streams over a small built-in web server, viewers find the camera by themselves on the network, and nothing goes to the cloud.</p><div class="mono st">APK on request</div></div></article>
+    <article class="card"><div class="thumb gen"><img src="img/thumbs/echofield.svg" alt="Cover art for EchoField" width="640" height="360" loading="lazy"></div><div class="cbody"><div class="mono">2026 · Android · Web</div><h3>EchoField</h3><p>An experiment that maps a room with sound. The phone plays short chirps, listens for echoes and combines them with its motion sensors and camera into 2D and 3D views of the space. Comes with a browser simulation and automated tests.</p><div class="mono st">v1.3 · APK on request</div></div></article>
+    <article class="card"><div class="thumb gen"><img src="img/thumbs/mental-space.svg" alt="Cover art for Mental Space" width="640" height="360" loading="lazy"></div><div class="cbody"><div class="mono">2026 · Android</div><h3>Mental Space</h3><p>A calm place to sort thoughts into what you are, what you do and who you belong with, plus a feed scanner: share an Instagram or X post to it and it tags the hooks built to keep you scrolling, on the phone or with the Claude API.</p><div class="mono st">APK on request</div></div></article>
   </div>
 </div></section>
 
@@ -409,6 +434,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 </div></section>
 </main>
 
+<dialog id="lb" aria-label="Larger picture"><img alt=""><button type="button" id="lbx">Close</button></dialog>
+
 <footer><div class="wrap">
   <span>Bilal Ejaz · Islamabad, Pakistan</span>
   <span>© 2027</span>
@@ -469,6 +496,35 @@ cf.addEventListener('submit',async e=>{e.preventDefault();fs.disabled=true;fm.te
 try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(cf)).toString()});if(!r.ok)throw 0;cf.reset();fm.textContent='Thanks, your message was sent.'}
 catch(err){fm.textContent='The form could not send from here. Please email bilalrockz111@gmail.com or WhatsApp +92 315 6846748.'}
 fs.disabled=false});
+
+
+/* lightbox for real project pictures */
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('button.thumb').forEach(b=>b.addEventListener('click',()=>{const im=b.querySelector('img');lbi.src=b.dataset.full;lbi.alt=im.alt;if(lb.showModal)lb.showModal();else window.open(b.dataset.full)}));
+document.getElementById('lbx').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* reveal on scroll */
+if('IntersectionObserver' in window&&!still){
+  const els=document.querySelectorAll('.card,.env,.feature,.job,.sechead,.race .side');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(el=>{el.classList.add('reveal');io.observe(el)});
+}
+/* highlight the section you're reading */
+if('IntersectionObserver' in window){
+  const links=[...document.querySelectorAll('header.top nav a[href^="#"]')];
+  const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);if(a)a.classList.add('on')}}),{rootMargin:'-45% 0px -50% 0px'});
+  map.forEach((a,id)=>{const sec=document.getElementById(id);if(sec)so.observe(sec)});
+}
+/* racecourse plays through its cities until you pick one */
+if(!still){
+  let auto=setInterval(()=>{if(document.visibilityState==='visible'&&stageSeen)show(cur+1)},4500),stageSeen=false;
+  const stop=()=>{clearInterval(auto);auto=null};
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{stageSeen=es[0].isIntersecting}).observe(document.getElementById('stage'));
+  list.addEventListener('click',stop);list.addEventListener('keydown',stop);list.addEventListener('focusin',stop);
+}
 
 /* copy email */
 const cp=document.getElementById('cp');

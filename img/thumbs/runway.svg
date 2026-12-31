@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Cover art for Runway">
+<rect width="640" height="360" fill="#181816"/>
+<g stroke="#22211f" stroke-width="1"><path d="M40 0V360" /><path d="M80 0V360" /><path d="M120 0V360" /><path d="M160 0V360" /><path d="M200 0V360" /><path d="M240 0V360" /><path d="M280 0V360" /><path d="M320 0V360" /><path d="M360 0V360" /><path d="M400 0V360" /><path d="M440 0V360" /><path d="M480 0V360" /><path d="M520 0V360" /><path d="M560 0V360" /><path d="M600 0V360" /><path d="M0 40H640" /><path d="M0 80H640" /><path d="M0 120H640" /><path d="M0 160H640" /><path d="M0 200H640" /><path d="M0 240H640" /><path d="M0 280H640" /><path d="M0 320H640" /></g>
+<g transform="translate(430 170)" fill="none" stroke="#e6a34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-130 30c40-30 80 30 130 0s90 30 130 0" stroke-width="4"/><path d="M-130 70c40-30 80 30 130 0s90 30 130 0" stroke="#6f6d66" stroke-width="3"/><path d="M-130 -60h260" stroke="#3a3935" stroke-width="10"/><path d="M-130 -60h170" stroke-width="10"/></g>
+<text x="36" y="56" fill="#6f6d66" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="18" letter-spacing="1.5">ANDROID · KOTLIN</text>
+<text x="36" y="312" fill="#ecebe6" font-family="Schibsted Grotesk, Helvetica, Arial, sans-serif" font-size="36" font-weight="600">Runway</text>
+<rect x="36" y="328" width="56" height="4" fill="#e6a34a"/>
+</svg>
