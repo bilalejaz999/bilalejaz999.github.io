@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Cover art for Planet-scale gravity">
-<rect width="640" height="360" fill="#181816"/>
-<g stroke="#22211f" stroke-width="1"><path d="M40 0V360" /><path d="M80 0V360" /><path d="M120 0V360" /><path d="M160 0V360" /><path d="M200 0V360" /><path d="M240 0V360" /><path d="M280 0V360" /><path d="M320 0V360" /><path d="M360 0V360" /><path d="M400 0V360" /><path d="M440 0V360" /><path d="M480 0V360" /><path d="M520 0V360" /><path d="M560 0V360" /><path d="M600 0V360" /><path d="M0 40H640" /><path d="M0 80H640" /><path d="M0 120H640" /><path d="M0 160H640" /><path d="M0 200H640" /><path d="M0 240H640" /><path d="M0 280H640" /><path d="M0 320H640" /></g>
-<g transform="translate(320 180) scale(1.15)" fill="none" stroke="#e6a34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle r="62"/><path d="M-62 0a62 22 0 0 0 124 0" stroke-width="3"/><path d="M0 -130v40M-8 -100l8 10 8-10M0 130v-40M-8 100l8-10 8 10M-130 0h40M-100 -8l10 8-10 8M130 0h-40M100 -8l-10 8 10 8"/></g>
-</svg>
